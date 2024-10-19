@@ -1,4 +1,4 @@
-export default function find(url, res = "") {
+export default function find(url, res) {
     const feeds = [];
     function add (title, link) {
         feeds.push({
@@ -282,7 +282,7 @@ export default function find(url, res = "") {
         return feeds;
     }
     // 示例2：https://weibo.com/kaifulee
-    if ((m = url.match(/weibo\.(com|cn)\/([^?]+?)(\?|\/|$)/s)) && (m = res.match(/fuid=(\d+)/s))) {
+    if ((m = url.match(/weibo\.(com|cn)\/([^?]+?)(\?|\/|$)/s)) && res && (m = res.match(/fuid=(\d+)/s))) {
         add("博主 RSS (方案1)", "https://rsshub.app/weibo/user/" + m[1]);
         add("博主 RSS (方案2)", "https://rssfeed.today/weibo/rss/" + m[1]);
         return feeds;
@@ -347,7 +347,7 @@ export default function find(url, res = "") {
 
     // #【知乎专栏】
     // 示例：https://zhuanlan.zhihu.com/p/28089565?group_id=873134374130970624
-    if (url.match(/zhuanlan\.zhihu\.com\/p\/\d*(\?|\/|$)/s) && (m = res.match(/ColumnPageHeader-TitleColumn.+href="(.+?)"/s))) {
+    if (url.match(/zhuanlan\.zhihu\.com\/p\/\d*(\?|\/|$)/s) && res && (m = res.match(/ColumnPageHeader-TitleColumn.+href="(.+?)"/s))) {
         url = "http://" + m[1].trim() + "/";
     }
     //// 示例：https://zhuanlan.zhihu.com/dingxiangyisheng
@@ -431,7 +431,7 @@ export default function find(url, res = "") {
     }
     // https://podtail.com/podcast/e-o-vencedor-e/
     // https://www.omnycontent.com/d/playlist/b04d3ae5-22c4-41b6-b20a-aa54000ba759/d1e36a33-3aee-419f-95ef-aabc00fcb68a/d79770ab-4309-4a59-b995-aabc00fd8048/podcast.rss
-    if (url.match(/podtail\.com\/podcast\/([^?]+?)(\?|\/|$)/s)) {
+    if (url.match(/podtail\.com\/podcast\/([^?]+?)(\?|\/|$)/s) && res) {
         const idMatcher = res.match(/traffic.omny.fm\/d\/clips\/([a-zA-Z0-9-]+?)\/([a-zA-Z0-9-]+?)\/.+?in_playlist=([a-zA-Z0-9-]+?)"/);
         const titleMatcher = res.match(/main-title"><a href="\/podcast\/.+?>(.+?)<\//);
         add(titleMatcher[1], `https://www.omnycontent.com/d/playlist/${idMatcher[1]}/${idMatcher[2]}/${idMatcher[3]}/podcast.rss`);
@@ -439,7 +439,7 @@ export default function find(url, res = "") {
     }
     // https://radiocomercial.pt/podcasts/ja-se-faz-tarde
     // href="https://rss.podplaystudio.com/3233.xml">
-    if (url.match(/radiocomercial\.pt\/podcasts\/.+?/s) && (m = res.match(/href="https:\/\/rss\.podplaystudio\.com\/(\d+?)\.xml/))) {
+    if (url.match(/radiocomercial\.pt\/podcasts\/.+?/s) && res && (m = res.match(/href="https:\/\/rss\.podplaystudio\.com\/(\d+?)\.xml/))) {
         add("RSS", `https://rss.podplaystudio.com/${m[1]}.xml`);
         return feeds;
     }
