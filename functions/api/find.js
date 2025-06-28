@@ -2,7 +2,7 @@ import {handler} from "../../src/handler";
 
 export async function onRequest(context) {
     const { request } = context;
-    let url = request.searchParams.get("url") ?? request.query.url;
+    let url = request.query.url;
 
     let res = undefined;
     if(!url){
