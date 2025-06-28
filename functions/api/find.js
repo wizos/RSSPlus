@@ -2,8 +2,10 @@ import {handler} from "../../src/handler";
 
 export async function onRequest(context) {
     const { request } = context;
-    let url = request.query.url;
+    const uri = new URL(request.url);
+    let url = uri.searchParams.get("url");
 
+    console.log("url: " + url)
     let res = undefined;
     if(!url){
         const obj = await context.request.json();
