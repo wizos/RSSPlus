@@ -3,13 +3,20 @@
 		{
 			"source": "/api/find",
 			"destination": "/vercel/find.js"
-		}, {
+		},
+		{
+			"source": "/api/find.js",
+			"destination": "/vercel/find.js"
+		},
+		{
 			"source": "/api/find.php",
 			"destination": "/vercel/find.js"
-		}, {
+		},
+		{
 			"source": "/assets/Ruler.js",
 			"destination": "/Ruler.js"
-		}, {
+		},
+		{
 			"source": "/(.*)",
 			"destination": "/index.html"
 		}
