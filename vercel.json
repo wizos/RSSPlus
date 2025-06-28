@@ -2,10 +2,10 @@
 	"rewrites": [
 		{
 			"source": "/api/find",
-			"destination": "/api/find.js"
+			"destination": "/vercel/find.js"
 		}, {
 			"source": "/api/find.php",
-			"destination": "/api/find.js"
+			"destination": "/vercel/find.js"
 		}, {
 			"source": "/assets/Ruler.js",
 			"destination": "/Ruler.js"
