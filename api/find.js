@@ -1,6 +1,6 @@
 import {handler} from "@/handler.js";
 
-export default function(request, response) {
+export default async function(request, response) {
 	// 由于 request.url 得到的是相对链接，所以会报错
 	// const { searchParams } = new URL(request.url);
 	// let url = searchParams.get('url');
