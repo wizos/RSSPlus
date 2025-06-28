@@ -1,4 +1,4 @@
-import {handler} from "../../src/handler";
+import {handler} from "@/handler.js";
 
 export async function onRequest(context) {
     const { request } = context;

@@ -1,4 +1,4 @@
-import {handler} from "../src/handler";
+import {handler} from "@/handler.js";
 
 export default function(request, response) {
 	// 由于 request.url 得到的是相对链接，所以会报错
