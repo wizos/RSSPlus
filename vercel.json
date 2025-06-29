@@ -18,7 +18,7 @@
 		},
 		{
 			"source": "/api/found2",
-			"destination": "/api/vercel-edge.js"
+			"destination": "/api/vercel-nodejs.js"
 		},
 		{
 			"source": "/assets/Ruler.js",
