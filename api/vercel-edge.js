@@ -12,19 +12,24 @@ async function handle(request) {
   const uri = new URL(request.url);
   let url = uri.searchParams.get("url");
 
-  console.log("url: " + request.url + ", " + request.query.url);
+  console.log("url: " + request.url);
+  // console.log("url: " + request.url + ", " + request.query.url);
   let res = undefined;
   if(!url){
     const obj = await request.json();
-    if (obj && obj.url){
-      url = obj.url;
+    if (obj){
+      if (obj.url){
+        url = obj.url;
+      } else if (obj.res){
+        res = obj.res;
+      }
     }
   }
 
   if(!url){
     return new Response("查询参数中缺少 URL 字段", { status: 500 });
   }else{
-    return Response.json(enforcer(url), { status: 200 });
+    return Response.json(enforcer(url, res), { status: 200 });
   }
 }
 export const runtime = "edge";

@@ -1,24 +1,12 @@
 {
 	"rewrites": [
 		{
-			"source": "/api/find",
-			"destination": "/api/vercel-edge.js"
-		},
-		{
-			"source": "/api/find.js",
-			"destination": "/api/vercel-edge.js"
-		},
-		{
-			"source": "/api/found",
-			"destination": "/api/vercel-edge.js"
-		},
-		{
 			"source": "/api/find.php",
-			"destination": "/api/vercel-edge.js"
+			"destination": "/api/find.js"
 		},
 		{
 			"source": "/api/vercel-edge",
-			"destination": "/api/vercel-nodejs.js"
+			"destination": "/api/vercel-edge.js"
 		},
 		{
 			"source": "/api/vercel-nodejs",
