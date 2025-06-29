@@ -1,4 +1,4 @@
-export function handler(url, res = undefined) {
+export function enforcer(url, res = undefined) {
 	const feeds = [];
 	function add(title, link) {
 		feeds.push({

@@ -1,4 +1,4 @@
-import {handler} from "@/handler.js";
+import {enforcer} from "../../server/enforcer.js";
 
 export async function onRequest(context) {
     const { request } = context;
@@ -17,7 +17,7 @@ export async function onRequest(context) {
     if(!url){
         return new Response("查询参数中缺少 URL 字段", {status: 500});
     }else{
-        const feeds = handler(url, res);
+        const feeds = enforcer(url, res);
         return Response.json(feeds, {status: 200});
     }
 }

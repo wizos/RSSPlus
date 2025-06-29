@@ -2,22 +2,14 @@
 	"rewrites": [
 		{
 			"source": "/api/find",
-			"destination": "/api/find.js"
-		},
-		{
-			"source": "/api/find.js",
-			"destination": "/api/find.js"
+			"destination": "/api/vercel-edge.js"
 		},
 		{
 			"source": "/api/find.php",
 			"destination": "/api/find.js"
 		},
 		{
-			"source": "/api/found1",
-			"destination": "/api/vercel-edge.js"
-		},
-		{
-			"source": "/api/found2",
+			"source": "/api/found",
 			"destination": "/api/vercel-nodejs.js"
 		},
 		{
