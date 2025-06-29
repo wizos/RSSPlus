@@ -5,10 +5,6 @@
 			"destination": "/api/find.js"
 		},
 		{
-			"source": "/api/vercel-edge",
-			"destination": "/api/vercel-edge.js"
-		},
-		{
 			"source": "/api/vercel-nodejs",
 			"destination": "/api/vercel-nodejs.js"
 		},

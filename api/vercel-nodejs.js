@@ -1,4 +1,4 @@
-import {enforcer} from '../server/enforcer.js'
+import {findRSS} from "../server/handler.js";
 // import { VercelRequest, VercelResponse } from '@vercel/node';
 
 
@@ -14,6 +14,6 @@ export default function handler(request, response) {
   if(!url){
     response.status(500).send("查询参数中缺少 URL 字段");
   }else{
-    response.status(200).json(enforcer(url));
+    response.status(200).json(findRSS(url));
   }
 }
