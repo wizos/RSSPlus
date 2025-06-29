@@ -2,7 +2,7 @@ function looseJsonParse(obj) {
 	return Function('"use strict";return (' + obj + ')')();
 }
 
-export default function handler(request, response) {
+export default function handler(request) {
 	// 由于 request.url 得到的是相对链接，所以会报错
 	// const { searchParams } = new URL(request.url);
 	// let url = searchParams.get('url');
@@ -12,7 +12,7 @@ export default function handler(request, response) {
 	}
 
 	if(!url){
-		response.status(500).send("查询参数中缺少 URL 字段");
+		return new Response("查询参数中缺少 URL 字段", { status: 500 });
 	}else{
 		const path = require('path'), fs = require('fs');
 
@@ -21,6 +21,6 @@ export default function handler(request, response) {
 		// eval(emberjs);
 		const Ruler = looseJsonParse(emberjs);
 		console.log("查询：" + url);
-		response.status(200).json(Ruler.find(url));
+		return Response.json(Ruler.find(url), { status: 200 });
 	}
 }
