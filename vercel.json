@@ -9,11 +9,19 @@
 			"destination": "/api/vercel-edge.js"
 		},
 		{
-			"source": "/api/find.php",
-			"destination": "/api/find.js"
+			"source": "/api/found",
+			"destination": "/api/vercel-edge.js"
 		},
 		{
-			"source": "/api/found",
+			"source": "/api/find.php",
+			"destination": "/api/vercel-edge.js"
+		},
+		{
+			"source": "/api/vercel-edge",
+			"destination": "/api/vercel-nodejs.js"
+		},
+		{
+			"source": "/api/vercel-nodejs",
 			"destination": "/api/vercel-nodejs.js"
 		},
 		{
