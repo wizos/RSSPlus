@@ -1,7 +1,8 @@
-// import {handler} from "@/handler.js";
-import {handler} from '../dist/handler.js'
+function looseJsonParse(obj) {
+	return Function('"use strict";return (' + obj + ')')();
+}
 
-export default async function(request, response) {
+export default function handler(request, response) {
 	// 由于 request.url 得到的是相对链接，所以会报错
 	// const { searchParams } = new URL(request.url);
 	// let url = searchParams.get('url');
@@ -13,6 +14,13 @@ export default async function(request, response) {
 	if(!url){
 		response.status(500).send("查询参数中缺少 URL 字段");
 	}else{
-		response.status(200).json(handler(url));
+		const path = require('path'), fs = require('fs');
+
+		const filePath = path.resolve('.', 'Ruler.js');
+		const emberjs = fs.readFileSync(filePath, 'utf8');
+		// eval(emberjs);
+		const Ruler = looseJsonParse(emberjs);
+		console.log("查询：" + url);
+		response.status(200).json(Ruler.find(url));
 	}
 }
