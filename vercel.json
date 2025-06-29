@@ -13,8 +13,12 @@
 			"destination": "/api/find.js"
 		},
 		{
-			"source": "/api/(.*)",
-			"destination": "/api/vercel.js"
+			"source": "/api/found1",
+			"destination": "/api/vercel-edge.js"
+		},
+		{
+			"source": "/api/found2",
+			"destination": "/api/vercel-edge.js"
 		},
 		{
 			"source": "/assets/Ruler.js",
