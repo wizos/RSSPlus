@@ -4,9 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pretest": "node scripts/sync-ruler.js --check",
+    "test": "node --test",
+    "prebuild": "node scripts/sync-ruler.js --check",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sync:ruler": "node scripts/sync-ruler.js"
   },
   "dependencies": {
     "vue": "^3.5.17",
