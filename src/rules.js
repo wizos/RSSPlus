@@ -1,4 +1,4 @@
-export function findRSS(url, res = undefined) {
+export function findRules(url, res = undefined) {
 	const feeds = [];
 	function add(title, link) {
 		feeds.push({
@@ -445,5 +445,3 @@ export function findRSS(url, res = undefined) {
 	}
 	return feeds;
 }
-
-export {findRSS as handler};

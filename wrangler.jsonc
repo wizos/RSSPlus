@@ -1,0 +1,7 @@
+{
+	"name": "rssplus",
+	"main": "src/app.js",
+	"compatibility_date": "2026-07-01",
+	"assets": {"directory": "./dist"},
+	"build": {"command": "npm run build"}
+}

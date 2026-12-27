@@ -10,6 +10,7 @@
 # deps
 node_modules/
 dist/
+.wrangler/
 
 # env
 .env

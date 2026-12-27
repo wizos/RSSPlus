@@ -4,23 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "pretest": "node scripts/sync-ruler.js --check",
+    "pretest": "node scripts/build.js --check",
     "test": "node --test",
-    "prebuild": "node scripts/sync-ruler.js --check",
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "sync:ruler": "node scripts/sync-ruler.js"
+    "prebuild": "node scripts/build.js --check",
+    "dev": "node --watch scripts/dev.js",
+    "build": "node scripts/build.js",
+    "preview": "node scripts/dev.js",
+    "sync:ruler": "node scripts/build.js --sync"
   },
   "dependencies": {
-    "vue": "^3.5.17",
-    "autoprefixer": "^10.4.21"
-  },
-  "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250628.0",
-    "@vitejs/plugin-vue": "^5.2.4",
-    "vite": "6.3.5",
-    "vercel": "^44.2.7",
-    "vite-plugin-vue-devtools": "^7.7.7"
+    "htmlparser2": "^12.0.0",
+    "tldts": "^7.6.10"
   }
 }
