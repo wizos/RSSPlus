@@ -1,13 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-	<meta charset="UTF-8">
-	<link rel="icon" href="/favicon.ico">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="根据给定的 URL，查找对应的 RSS 网址" />
-	<title>RSS Plus</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<title>RSS Plus · 查找订阅源</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#222d30;font:16px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:6vh 22px}header,form>div,article,footer{display:flex;align-items:center;gap:14px}
+header{justify-content:space-between}strong{font-size:22px;letter-spacing:-.5px}strong span{color:#db501f}
+h1{font-size:clamp(30px,6vw,46px);margin:9vh 0 24px;letter-spacing:-1px}
+input,button{font:inherit;accent-color:#bd4119}input[type=search],input[type=url]{width:100%;min-width:0;border:1px solid #c5c9c5;padding:14px;border-radius:10px;background:white}
+button{cursor:pointer;white-space:nowrap;border:0;border-radius:10px;background:#ad3813;color:white;padding:14px 24px}
+fieldset{border:none;padding:14px 0;margin:0}label{display:inline-block;margin-right:12px}details{margin-bottom:12px}summary{cursor:pointer}
+a{color:#175c57}article{border-top:1px solid #ddd;padding:16px 0;justify-content:space-between}article div{min-width:0;overflow-wrap:anywhere}
+article button{background:#e9ede8;color:#175c57;padding:8px 14px}small,p,footer{color:#596562;font-size:14px}
+footer{margin-top:60px;border-top:1px solid #ddd;padding-top:18px}button:disabled{opacity:.6}
+.secret{display:flex;align-items:center;gap:8px;margin:10px 0}
+.secret input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid #c5c9c5}
+.secret button{display:grid;place-items:center;padding:10px;background:#e9ede8;color:#175c57}
+.secret button[aria-pressed=false] line{display:none}
+</style>
 </head>
-<body>
-<p>根据给定的 URL ，查找对应的 RSS 网址</p>
-</body>
-</html>
+<body><main>
+<header><strong>RSS<span> Plus</span></strong><a href="/rssplus.user.js">安装油猴脚本 ↗</a></header>
+<h1>查找订阅源</h1>
+<form method="post">
+<div><input type="search" name="term" aria-label="网页地址或关键词" placeholder="输入网页地址或搜索关键词" required><button>查询</button></div>
+<fieldset>
+<label><input type="checkbox" name="rules" checked> 内置规则</label>
+<label><input type="checkbox" name="page"> 网页探查</label>
+<label><input type="checkbox" name="feedly"> Feedly</label>
+<label><input type="checkbox" name="inoreader"> Inoreader</label>
+</fieldset>
+<details><summary>自定义 RSSHub</summary><small>密钥仅直发到下方实例，不经本站中转。需要实例允许跨域访问。</small>
+<input type="url" name="hub" aria-label="RSSHub 实例" placeholder="https://rsshub.example.com">
+<div class="secret">
+<input type="password" id="hub-key" aria-label="访问密钥" placeholder="访问密钥（可选）" autocomplete="off">
+<button type="button" aria-label="显示密钥" aria-pressed="false" aria-controls="hub-key">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+</button></div>
+<label><input type="checkbox" name="includeKey"> 在订阅链接中包含密钥（复制时也会包含）</label></details>
+</form>
+<p role="status">内置规则在浏览器执行。搜索关键词请勾选目录；网页探查会将网址交给本站。</p>
+<section></section>
+<footer><a href="https://github.com/wizos/RSSPlus#readme">API 说明</a><a href="https://github.com/wizos/RSSPlus">GitHub</a></footer>
+</main><script src="/home.js" type="module"></script></body></html>

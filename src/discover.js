@@ -1,23 +1,16 @@
+import {canRead} from "./public-web.js";
 import {Parser} from "htmlparser2";
 
-export function webUrl(value, base) {
-	if (typeof value !== "string" || !value.trim() || !URL.canParse(value, base)) return;
-	const url = new URL(value, base);
-	if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return url;
-}
+import {webUrl, jsonFeed} from "./url.js";
+export {webUrl};
 
 export function discover(url, text) {
 	const links = [];
 	let base, root, title = "", inTitle = false, template = 0;
 	const official = (link, name) => ({link, title: name?.trim() || link, source: "official"});
 	if (text.trimStart().startsWith("{")) {
-		try {
-			const json = JSON.parse(text);
-			if (/^https:\/\/jsonfeed\.org\/version\/1(?:\.1)?$/.test(json.version) && Array.isArray(json.items)) {
-				return [official(url, typeof json.title === "string" ? json.title : "")];
-			}
-		} catch {}
-		return [];
+		const json = jsonFeed(text);
+		return json ? [official(url, typeof json.title === "string" ? json.title : "")] : [];
 	}
 	new Parser({
 		onopentag(tag, attrs) {
@@ -48,18 +41,18 @@ export function discover(url, text) {
 	return feeds;
 }
 
-// 只跟随管理员显式授权的 HTTPS 站点，逐跳复核。
-export async function inspectPage(url, origins) {
+// 每一跳独立检查，绝不让底层自动跟随重定向。
+export async function inspectPage(url, policy) {
 	const signal = AbortSignal.timeout(5000);
 	for (let hop = 0; hop <= 3; hop++) {
-		if (url?.protocol !== "https:" || !origins.includes(url.origin)) return [];
-		const response = await fetch(url, {redirect: "manual", signal, credentials: "omit"});
+		if (!canRead(url, policy)) return [];
+		const response = await policy.request(url, {redirect: "manual", signal, credentials: "omit"});
 		if ([301, 302, 303, 307, 308].includes(response.status)) {
 			await response.body?.cancel();
 			url = webUrl(response.headers.get("location"), url);
 			continue;
 		}
-		if (!response.ok || !response.body) return [];
+		if (!response.ok || !response.body) { await response.body?.cancel(); return []; }
 		const reader = response.body.getReader();
 		const decoder = new TextDecoder();
 		let bytes = 0, html = "";
@@ -70,7 +63,12 @@ export async function inspectPage(url, origins) {
 				await reader.cancel();
 				return [];
 			}
+			const start = Math.max(html.length - 12, 0);
 			html += decoder.decode(value, {stream: true});
+			if (/<\/head\s*>/i.test(html.slice(start)) && /text\/html/i.test(response.headers.get("content-type"))) {
+				await reader.cancel();
+				return discover(url.href, html);
+			}
 		}
 	}
 	return [];

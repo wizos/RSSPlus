@@ -22,6 +22,10 @@ export function findRules(url, res = undefined) {
 		return domains.some((domain) => hostname === domain || hostname.endsWith("." + domain)) ? url.match(pattern) : null;
 	}
 
+	function hasHtml() {
+		if (typeof res === "function") res = res();
+		return typeof res === "string";
+	}
 	let m;
 	if ((m = matchHost(/36kr\.com\/newsflashes/is, "36kr.com"))) {
 		return add("快讯 - 36氪", "https://rsshub.app/36kr/newsflashes");
@@ -47,7 +51,7 @@ export function findRules(url, res = undefined) {
 	}
 
 	// 示例：https://www.bilibili.com/video/av33147686
-	if (matchHost(/bilibili\.com\/video\//s, "bilibili.com") && typeof res === "string") {
+	if (matchHost(/bilibili\.com\/video\//s, "bilibili.com") && hasHtml()) {
 		const tmp = res.match(/class="up-info_right".+?href="\/\/space\.bilibili\.com\/(\d+)"[^>]*>([^<]+)</s);
 		if (tmp) {
 			return add(tmp[2].trim() + "的投稿视频", "https://rsshub.app/bilibili/user/video/" + tmp[1]);
@@ -249,7 +253,7 @@ export function findRules(url, res = undefined) {
 	}
 
 	// 示例：https://x.com/Haneristy/with_replies
-	if ((m = matchHost(/(?:twitter|x)\.com\/([^/?]+)(\/with_replies)?(?:[/?]|$)/is, "twitter.com", "x.com"))) {
+	if ((m = matchHost(/(?:twitter|x)\.com\/([^/?#]+)(\/with_replies)?(?:[/?#]|$)/is, "twitter.com", "x.com"))) {
 		if (/^(?:home|explore|notifications|messages|i|search|settings|compose|login|signup)$/i.test(m[1])) {
 			return feeds;
 		}
@@ -296,7 +300,7 @@ export function findRules(url, res = undefined) {
 		return feeds;
 	}
 	// 示例2：https://weibo.com/kaifulee
-	if ((m = matchHost(/weibo\.(com|cn)\/([^?]+?)(\?|\/|$)/s, "weibo.com", "weibo.cn")) && typeof res === "string" && (m = res.match(/fuid=(\d+)/s))) {
+	if ((m = matchHost(/weibo\.(com|cn)\/([^?]+?)(\?|\/|$)/s, "weibo.com", "weibo.cn")) && hasHtml() && (m = res.match(/fuid=(\d+)/s))) {
 		add("博主 RSS", "https://rsshub.app/weibo/user/" + m[1]);
 		return feeds;
 	}
@@ -362,7 +366,7 @@ export function findRules(url, res = undefined) {
 
 	// #【知乎专栏】
 	// 示例：https://zhuanlan.zhihu.com/p/28089565?group_id=873134374130970624
-	if (matchHost(/zhuanlan\.zhihu\.com\/p\/\d+(\?|\/|$)/s, "zhihu.com") && typeof res === "string" && (m = res.match(/ColumnPageHeader-TitleColumn.+href="(.+?)"/s))) {
+	if (matchHost(/zhuanlan\.zhihu\.com\/p\/\d+(\?|\/|$)/s, "zhihu.com") && hasHtml() && (m = res.match(/ColumnPageHeader-TitleColumn.+href="(.+?)"/s))) {
 		url = "https://" + m[1].trim() + "/";
 	}
 	//// 示例：https://zhuanlan.zhihu.com/dingxiangyisheng
@@ -429,7 +433,7 @@ export function findRules(url, res = undefined) {
 	}
 	// https://podtail.com/podcast/e-o-vencedor-e/
 	// https://www.omnycontent.com/d/playlist/b04d3ae5-22c4-41b6-b20a-aa54000ba759/d1e36a33-3aee-419f-95ef-aabc00fcb68a/d79770ab-4309-4a59-b995-aabc00fd8048/podcast.rss
-	if (matchHost(/podtail\.com\/podcast\/([^?]+?)(\?|\/|$)/s, "podtail.com") && typeof res === "string") {
+	if (matchHost(/podtail\.com\/podcast\/([^?]+?)(\?|\/|$)/s, "podtail.com") && hasHtml()) {
 		const idMatcher = res.match(/traffic.omny.fm\/d\/clips\/([a-zA-Z0-9-]+?)\/([a-zA-Z0-9-]+?)\/.+?in_playlist=([a-zA-Z0-9-]+?)"/);
 		const titleMatcher = res.match(/main-title"><a href="\/podcast\/[^"]+"[^>]*>([^<]+)<\//);
 		if (idMatcher && titleMatcher) {
@@ -439,7 +443,7 @@ export function findRules(url, res = undefined) {
 	}
 	// https://radiocomercial.pt/podcasts/ja-se-faz-tarde
 	// href="https://rss.podplaystudio.com/3233.xml">
-	if (matchHost(/radiocomercial\.pt\/podcasts\/.+?/s, "radiocomercial.pt") && typeof res === "string" && (m = res.match(/href="https:\/\/rss\.podplaystudio\.com\/(\d+?)\.xml/))) {
+	if (matchHost(/radiocomercial\.pt\/podcasts\/.+?/s, "radiocomercial.pt") && hasHtml() && (m = res.match(/href="https:\/\/rss\.podplaystudio\.com\/(\d+?)\.xml/))) {
 		add("RSS", `https://rss.podplaystudio.com/${m[1]}.xml`);
 		return feeds;
 	}

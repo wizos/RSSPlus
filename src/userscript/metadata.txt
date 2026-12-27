@@ -1,0 +1,43 @@
+// ==UserScript==
+// @name         RSS+ : Show Site All RSS
+// @name:zh      RSS+ : 显示当前网站所有的 RSS
+// @name:zh-CN   RSS+ : 显示当前网站所有的 RSS
+// @name:zh-TW   RSS+ : 顯示當前網站所有的 RSS
+// @name:ja      RSS+ : 現在のサイトのRSSを表示
+// @name:ko      RSS+ : 현재 사이트의 RSS 표시
+// @name:pt-PT   RSS+ : Mostrar todos os RSS do site
+// @name:pt-BR   RSS+ : Mostrar todos os RSS do site
+// @name:fr      RSS+ : Afficher tous les flux RSS du site
+// @description         View Available RSS Feeds (If Any)
+// @description:zh      显示当前网站的所有 RSS（如果有的话）
+// @description:zh-CN   显示当前网站的所有 RSS（如果有的话）
+// @description:zh-TW   顯示當前網站的所有 RSS（如果有的话）
+// @description:ja      サイトのすべてのRSSを表示します (あれば)
+// @description:ko      웹 사이트의 모든 RSS 를 표시합니다 (있는 경우)
+// @description:pt-PT   Mostra todos os feeds RSS do site (se houver)
+// @description:pt-BR   Mostra todos os feeds RSS do site (se houver)
+// @description:fr      Montre tous les flux RSS du site (s'il y en a)
+// @license      GPL3.0
+// @version      1.3.8
+
+// @icon         {{icon}}
+// @author       Wizos
+// @namespace    https://blog.wizos.me
+// @supportURL   wizos@qq.com
+// @match        http://*/*
+// @match        https://*/*
+// @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @connect      rssplus.vercel.app
+// @connect      rssplus.pages.dev
+// @connect      rssfind.val.run
+// @connect      rssplus.deno.dev
+// @connect      rssplus.mdict.workers.dev
+// @connect      feedly.com
+// @connect      www.inoreader.com
+// @connect      *
+// @noframes
+// @run-at     document-start
+// ==/UserScript==

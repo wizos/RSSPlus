@@ -1,5 +1,5 @@
 // 同时生成到 Ruler.js，域名解析和请求由调用方提供。
-export async function radar(url, instance, getDomain, request = fetch) {
+export async function radar(url, instance, getDomain, request = fetch, {key, strict = false} = {}) {
 	if (!instance) return [];
 	try {
 		const base = new URL(instance);
@@ -11,12 +11,20 @@ export async function radar(url, instance, getDomain, request = fetch) {
 		if (!domain) return [];
 		const sub = page.hostname === domain ? "." : page.hostname.slice(0, -domain.length - 1);
 		const root = base.href.replace(/\/+$/, "");
-		const response = await request(root + "/api/radar/rules/" + domain, {
+		const endpoint = new URL(root + "/api/radar/rules/" + domain);
+		if (key) endpoint.searchParams.set("key", key);
+		const response = await request(endpoint.href, {
 			redirect: "error", credentials: "omit", referrerPolicy: "no-referrer",
-			signal: AbortSignal.timeout(5000)
+			cache: "no-store", signal: AbortSignal.timeout(20000)
 		});
-		if (!response.ok) return [];
-		const rules = JSON.parse(await response.text());
+		if (!response.ok) {
+			await response.body?.cancel();
+			const denied = [401, 403].includes(response.status);
+			throw Object.assign(new Error(denied ? "RSSHub 拒绝访问，请检查密钥和实例权限" : "Radar 请求失败"), {status: denied ? 403 : 502});
+		}
+		const body = await response.text();
+		if (!body.trim()) return [];
+		const rules = JSON.parse(body);
 		const feeds = new Map();
 
 		// 只解释命名参数，分隔符按字面量匹配。
@@ -71,7 +79,10 @@ export async function radar(url, instance, getDomain, request = fetch) {
 			}
 		}
 		return [...feeds.values()];
-	} catch {
+	} catch (error) {
+		if (strict) throw Object.assign(new Error(error.status === 403 ? error.message : "Radar 查询失败，请检查实例地址或网络"), {
+			status: error.status === 403 ? 403 : error.name === "TimeoutError" ? 504 : 502
+		});
 		return [];
 	}
 }
