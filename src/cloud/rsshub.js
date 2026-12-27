@@ -1,4 +1,4 @@
-// 同时生成到 Ruler.js，域名解析和请求由调用方提供。
+// 域名解析和请求由调用方提供。
 export async function radar(url, instance, getDomain, request = fetch, {key, strict = false} = {}) {
 	if (!instance) return [];
 	try {

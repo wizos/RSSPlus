@@ -8,6 +8,7 @@ const files = new Map([
 	["/rssplus.user.js", ["userscript/rssplus.user.js", "text/javascript; charset=utf-8"]],
 	["/", ["public/index.html", "text/html; charset=utf-8"]],
 	["/favicon.ico", ["public/favicon.ico", "image/x-icon"]],
+	["/rules.js", ["rules.js", "text/javascript; charset=utf-8"]],
 	["/Ruler.js", ["Ruler.js", "text/javascript"]],
 	["/assets/Ruler.js", ["Ruler.js", "text/javascript"]],
 ]);

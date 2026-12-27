@@ -66,3 +66,16 @@ test("HTTP 入口同时传递 url 和 res", async () => {
 	assert.equal(response.status, 200);
 	assert.deepEqual(await response.json(), [{title: "UP的投稿视频", link: "https://rsshub.app/bilibili/user/video/88461692"}]);
 });
+
+test("独立脚本只导出手写规则，与模块和旧版一致", async () => {
+    const read = file => readFile(new URL("../" + file, import.meta.url), "utf8");
+    const source = await read("rules.js");
+    assert.doesNotMatch(source, /\b(fetch|radar|async|import|export|window|document)\b/);
+    const find = Function('"use strict";' + source + ';return findRules')();
+    const legacy = Function("return (" + await read("Ruler.js") + ")")();
+    assert.deepEqual(Object.keys(legacy), ["find"]);
+    for (const url of ["https://x.com/abc", "https://github.com/a/b", "https://weibo.com/abc"]) {
+        assert.deepEqual(find(url, "fuid=123"), findRules(url, "fuid=123"));
+        assert.deepEqual(legacy.find(url, "fuid=123"), findRules(url, "fuid=123"));
+    }
+});

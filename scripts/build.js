@@ -2,7 +2,6 @@ import {build} from "esbuild";
 import {readFile, writeFile, copyFile, cp, mkdir} from "node:fs/promises";
 
 import {findRules} from "../src/rules.js";
-import {radar} from "../src/cloud/rsshub.js";
 
 const target = new URL("../Ruler.js", import.meta.url);
 const functionSource = findRules.toString()
@@ -12,8 +11,7 @@ const functionSource = findRules.toString()
 	.map((line, index) => index && line ? "    " + line : line)
 	.join("\n");
 const output = `{
-    find: ${functionSource},
-    radar: ${radar.toString()}
+    find: ${functionSource}
 }\n`;
 
 const script = "userscript/rssplus.user.js";
@@ -41,7 +39,7 @@ const bundle = await build({
 if (Object.keys(bundle.metafile.inputs).some(path => path.includes("node_modules/htmlparser2/"))) {
 	throw Error("油猴脚本不应引入服务端 HTML 解析库");
 }
-const artifacts = [[target, output], [script, bundle.outputFiles[0].text]];
+const artifacts = [[target, output], ["rules.js", findRules.toString() + "\n"], [script, bundle.outputFiles[0].text]];
 for (const [path, code] of artifacts) {
 	if (process.argv.includes("--check")) {
 		if (await readFile(path, "utf8") !== code) throw Error(path + " 未同步，请运行 npm run build");
@@ -52,6 +50,7 @@ for (const [path, code] of artifacts) {
 if (!process.argv.includes("--check") && !process.argv.includes("--sync")) {
 	await mkdir("dist/assets", {recursive: true});
 	await cp("public", "dist", {recursive: true});
+	await copyFile("rules.js", "dist/rules.js");
 	await copyFile("Ruler.js", "dist/Ruler.js");
 	await copyFile("Ruler.js", "dist/assets/Ruler.js");
 	await copyFile(script, "dist/rssplus.user.js");

@@ -47,7 +47,7 @@ Node/Vercel 检查 DNS 并固定连接地址，Cloudflare 依赖[已部署的全
 
 `/api/cloud` 和 `/api/search` 支持相同参数，可用 `providers: "rsshub"` 禁用其他目录。Radar 鉴权被拒且没有其他结果时返回 403，其他上游错误返回 502 或 504；有其他结果时照常返回数组，响应头 `X-RSSHub-Status` 标记 Radar 错误。
 
-油猴脚本配置个人实例后直接请求该实例的 `/api/radar/rules/{domain}`，需要在脚本管理器中允许访问该域名。默认公共实例不发起查询。匹配器在 `src/cloud/rsshub.js`，修改后也需运行 `npm run sync:ruler`。不执行远程脚本或自定义正则。
+油猴脚本配置个人实例后直接请求该实例的 `/api/radar/rules/{domain}`，需要在脚本管理器中允许访问该域名。默认公共实例不发起查询。匹配器在 `src/cloud/rsshub.js`，不进入手写规则文件。不执行远程脚本或自定义正则。
 
 ## 开发和部署
 
@@ -58,3 +58,6 @@ Node/Vercel 检查 DNS 并固定连接地址，Cloudflare 依赖[已部署的全
 - Cloudflare Workers 使用 `wrangler.jsonc`，直接运行 `src/app.js`，静态资源由 Workers Assets 提供。运行 `npx wrangler dev` 本地验证，发布使用 `npx wrangler deploy`。
 
 旧地址 `/api/find.php`、`/api/find.js` 均复用 `/api/find` 的规则。
+
+### 通用客户端规则
+仅维护 src/rules.js。新版油猴内嵌同一模块。构建生成 /rules.js（同步 findRules(url, html)，宿主提供 URL 和 searchParams）和旧版 /Ruler.js（仅 find）。Radar 始终独立。手写规则变更后运行 npm run build 和 npm test，提交生成文件。客户端可通过 HTTPS 条件请求更新 /rules.js。
